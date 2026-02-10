@@ -2,7 +2,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from typing import Optional, List
+from typing import Optional, List, Union
 import orjson
 import asyncio
 from datetime import datetime
@@ -68,14 +68,21 @@ class ConnectionManager:
     def disconnect(self, websocket: WebSocket):
         self.active_connections.remove(websocket)
 
-    async def broadcast(self, message: str):
+    async def broadcast(self, message: Union[str, bytes]):
         # ⚠️ RELIABILITY ISSUE: See KnownIssues.MD #ISSUE-008
         # TODO: Properly handle dead connections and remove them
-        for connection in self.active_connections:
-            try:
-                await connection.send_text(message)
-            except:
-                pass  # Silent failure - dead connections accumulate
+        if isinstance(message, bytes):
+            for connection in self.active_connections:
+                try:
+                    await connection.send_bytes(message)
+                except:
+                    pass  # Silent failure - dead connections accumulate
+        else:
+            for connection in self.active_connections:
+                try:
+                    await connection.send_text(message)
+                except:
+                    pass  # Silent failure - dead connections accumulate
 
 manager = ConnectionManager()
 
@@ -110,7 +117,7 @@ async def set_mode(mode: int):
         raise HTTPException(status_code=400, detail="Invalid mode. Use 0 for Manual or 1 for Auto")
     
     gimbal_state["mode"] = mode
-    await manager.broadcast(orjson.dumps({"cmd": "mode_changed", "mode": mode}).decode("utf-8"))
+    await manager.broadcast(orjson.dumps({"cmd": "mode_changed", "mode": mode}))
     return {"status": "ok", "mode": mode}
 
 # Set manual position
@@ -126,14 +133,14 @@ async def set_position(position: GimbalPosition):
         raise HTTPException(status_code=400, detail="Gimbal must be in manual mode")
     
     gimbal_state["position"] = position.dict()
-    await manager.broadcast(orjson.dumps({"cmd": "position_update", "position": position.dict()}).decode("utf-8"))
+    await manager.broadcast(orjson.dumps({"cmd": "position_update", "position": position.dict()}))
     return {"status": "ok", "position": position.dict()}
 
 # Set auto mode target
 @app.post("/api/auto-target")
 async def set_auto_target(position: GimbalPosition):
     gimbal_state["auto_target"] = position.dict()
-    await manager.broadcast(orjson.dumps({"cmd": "auto_target_update", "target": position.dict()}).decode("utf-8"))
+    await manager.broadcast(orjson.dumps({"cmd": "auto_target_update", "target": position.dict()}))
     return {"status": "ok", "target": position.dict()}
 
 # Start timed move
@@ -144,7 +151,7 @@ async def start_timed_move(move: TimedMove):
         "duration": move.duration,
         "end_position": move.end_position.dict()
     }
-    await manager.broadcast(orjson.dumps(command).decode("utf-8"))
+    await manager.broadcast(orjson.dumps(command))
     return {"status": "ok", "move": move.dict()}
 
 # Get all preset moves
@@ -165,7 +172,7 @@ async def execute_preset(preset_name: str):
     if not preset:
         raise HTTPException(status_code=404, detail="Preset not found")
     
-    await manager.broadcast(orjson.dumps({"cmd": "execute_preset", "preset": preset}).decode("utf-8"))
+    await manager.broadcast(orjson.dumps({"cmd": "execute_preset", "preset": preset}))
     return {"status": "ok", "preset": preset}
 
 # Delete preset
@@ -180,7 +187,7 @@ async def delete_preset(preset_name: str):
 async def center_gimbal():
     center_position = {"yaw": 90, "pitch": 90, "roll": 90}
     gimbal_state["position"] = center_position
-    await manager.broadcast(orjson.dumps({"cmd": "center"}).decode("utf-8"))
+    await manager.broadcast(orjson.dumps({"cmd": "center"}))
     return {"status": "ok", "position": center_position}
 
 # WebSocket endpoint for real-time communication
@@ -191,7 +198,7 @@ async def websocket_endpoint(websocket: WebSocket):
     await manager.connect(websocket)
     try:
         # Send current state on connection
-        await websocket.send_text(orjson.dumps(gimbal_state).decode("utf-8"))
+        await websocket.send_bytes(orjson.dumps(gimbal_state))
         
         while True:
             data = await websocket.receive_text()
@@ -201,11 +208,11 @@ async def websocket_endpoint(websocket: WebSocket):
             if message.get("type") == "sensor_update":
                 gimbal_state["sensors"] = message.get("sensors", {})
                 gimbal_state["position"] = message.get("position", gimbal_state["position"])
-                await manager.broadcast(data)
+                await manager.broadcast(data.encode("utf-8"))
             
             elif message.get("type") == "status_update":
                 gimbal_state.update(message.get("state", {}))
-                await manager.broadcast(data)
+                await manager.broadcast(data.encode("utf-8"))
             
     except WebSocketDisconnect:
         manager.disconnect(websocket)
