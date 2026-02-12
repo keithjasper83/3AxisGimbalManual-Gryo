@@ -92,7 +92,7 @@
 │  ┌─────┐ ┌─────┐      │ │                    │ │                        │
 │  │ Yaw │ │Pitch│      │ │  ┌──────────────┐  │ │  ┌──────────────────┐  │
 │  └─────┘ └─────┘      │ │  │ Gyroscope    │  │ │  │ SSID: Gimbal_AP  │  │
-│          ┌─────┐      │ │  │ 3-axis       │  │ │  │ Pass: gimbal123  │  │
+│          ┌─────┐      │ │  │ 3-axis       │  │ │  │ Pass: Gimbal_... │  │
 │          │Roll │      │ │  └──────────────┘  │ │  └──────────────────┘  │
 │          └─────┘      │ │  ┌──────────────┐  │ │                        │
 │  GPIO: 13, 12, 14     │ │  │Accelerometer│  │ │  Automatic Fallback    │
@@ -179,7 +179,7 @@ Architecture: DDD + SOC
 
 ### Default Credentials
 - **Hotspot SSID**: `Gimbal_AP`
-- **Hotspot Password**: `gimbal123`
+- **Hotspot Password**: `Gimbal_Secure_AP_2026!`
 
 ### GPIO Pin Mapping
 - **Yaw Servo**: GPIO 12 (consecutive pins for single header)

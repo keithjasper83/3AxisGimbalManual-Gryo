@@ -7,12 +7,12 @@
   "esp32": {
     "wifi": {
       "ssid": "YourWiFiSSID",
-      "password": "YourWiFiPassword",
+      "password": "REQUIRED_CHANGE_FOR_SECURITY",
       "timeout_ms": 10000
     },
     "hotspot": {
       "ssid": "Gimbal_AP",
-      "password": "gimbal123"
+      "password": "Gimbal_Secure_AP_2026!"
     },
     "hardware": {
       "servos": {

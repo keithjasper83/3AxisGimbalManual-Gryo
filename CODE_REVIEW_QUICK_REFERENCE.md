@@ -41,7 +41,7 @@ This quick reference provides an overview of the comprehensive code review compl
 
 ### ISSUE-003: Default Passwords
 **Files**: `config.h:8`, `config.json:5`  
-**Fix**: Change `HOTSPOT_PASSWORD = "gimbal123"` to secure password
+**Fix**: Updated from "gimbal123" to more secure default.
 
 ### ISSUE-004: Plain Text Passwords
 **Files**: `config.json`, `ConfigManager.cpp`  
@@ -68,7 +68,7 @@ This quick reference provides an overview of the comprehensive code review compl
 1. **Change default passwords**
    ```cpp
    // In esp32_firmware/include/config.h
-   #define HOTSPOT_PASSWORD "YOUR_SECURE_PASSWORD_HERE"  // Not "gimbal123"!
+   #define HOTSPOT_PASSWORD "YOUR_SECURE_PASSWORD_HERE"  // Not "Gimbal_Secure_AP_2026!"!
    ```
 
 2. **Update CORS configuration**
@@ -180,8 +180,8 @@ This quick reference provides an overview of the comprehensive code review compl
 ### Fix #1: Change Default Passwords
 ```cpp
 // esp32_firmware/include/config.h
-#define WIFI_PASSWORD "MySecurePassword123!"
-#define HOTSPOT_PASSWORD "AnotherSecurePass456!"
+#define WIFI_PASSWORD "your-wifi-password"
+#define HOTSPOT_PASSWORD "your-hotspot-password"
 ```
 
 ### Fix #2: Add CORS Restrictions

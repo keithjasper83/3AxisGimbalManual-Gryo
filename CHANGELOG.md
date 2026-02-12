@@ -85,7 +85,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### ESP32 Firmware
 - WiFi connection with configurable credentials
-- Hotspot mode (SSID: Gimbal_AP, Password: gimbal123)
+- Hotspot mode (SSID: Gimbal_AP, Password: Gimbal_Secure_AP_2026!)
 - MPU6050 sensor reading at 100Hz
 - Servo control at 50Hz
 - WebSocket updates at 10Hz

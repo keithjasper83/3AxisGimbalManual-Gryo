@@ -33,7 +33,7 @@ The following security issues existed BEFORE this PR and are documented in `Know
 
 1. **ISSUE-003: Hardcoded Default Passwords**
    - Location: `include/config.h`, `data/config.json`
-   - Impact: Default WiFi AP password "gimbal123" is weak
+   - Impact: Default WiFi AP password was "gimbal123" (weak)
    - Status: **Pre-existing** - documented in KnownIssues.MD
    - Remediation: Users MUST change passwords before production (documented in DEPLOYMENT.md)
 

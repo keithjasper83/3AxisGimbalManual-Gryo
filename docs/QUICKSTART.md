@@ -77,7 +77,7 @@ GND      → ESP32 GND
    Edit these lines:
    ```cpp
    #define WIFI_SSID "YourWiFiName"
-   #define WIFI_PASSWORD "YourWiFiPassword"
+   #define WIFI_PASSWORD "REQUIRED_CHANGE_FOR_SECURITY"
    ```
 
 3. **Upload Firmware**
@@ -115,7 +115,7 @@ GND      → ESP32 GND
    
    **Option B: Hotspot Mode** (default)
    - Connect to WiFi network "Gimbal_AP"
-   - Password: `gimbal123`
+   - Password: `Gimbal_Secure_AP_2026!`
    - Open browser: `http://192.168.4.1`
 
 3. **Test Controls**
@@ -194,9 +194,9 @@ Your gimbal is now operational!
 ```cpp
 // config.h
 #define WIFI_SSID "YourNetwork"
-#define WIFI_PASSWORD "YourPassword"
+#define WIFI_PASSWORD "REQUIRED_CHANGE_FOR_SECURITY"
 #define HOTSPOT_SSID "Gimbal_AP"
-#define HOTSPOT_PASSWORD "gimbal123"
+#define HOTSPOT_PASSWORD "Gimbal_Secure_AP_2026!"
 ```
 
 ### Servo Pins

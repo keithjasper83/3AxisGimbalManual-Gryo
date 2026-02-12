@@ -2,7 +2,7 @@
   "wifi_ssid": "",
   "wifi_password": "",
   "hotspot_ssid": "Gimbal_AP",
-  "hotspot_password": "gimbal123",
+  "hotspot_password": "Gimbal_Secure_AP_2026!",
   "mode": 0,
   "kp": 2.0,
   "ki": 0.5,

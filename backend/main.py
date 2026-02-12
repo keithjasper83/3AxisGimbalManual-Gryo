@@ -32,7 +32,7 @@ class GimbalConfig(BaseModel):
     wifi_ssid: Optional[str] = None
     wifi_password: Optional[str] = None
     hotspot_ssid: Optional[str] = "Gimbal_AP"
-    hotspot_password: Optional[str] = "gimbal123"
+    hotspot_password: Optional[str] = "Gimbal_Secure_AP_2026!"
 
 class TimedMove(BaseModel):
     duration: int  # milliseconds
