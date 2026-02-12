@@ -186,7 +186,7 @@ RGB LED (GPIO48) - Internal on ESP32-S3-N16R8
    ```cpp
    #define ENFORCE_HOTSPOT true // Set to true to force Hotspot mode
    #define WIFI_SSID "YourWiFiSSID"
-   #define WIFI_PASSWORD "YourWiFiPassword"
+   #define WIFI_PASSWORD "REQUIRED_CHANGE_FOR_SECURITY"
    ```
 
 3. **Upload Firmware & Filesystem**
@@ -202,7 +202,7 @@ RGB LED (GPIO48) - Internal on ESP32-S3-N16R8
    ```
 
 4. **Access Web Interface**
-   - **Hotspot Mode (Enforced by default)**: Connect to "Gimbal_AP" (password: gimbal123)
+   - **Hotspot Mode (Enforced by default)**: Connect to "Gimbal_AP" (password: Gimbal_Secure_AP_2026!)
    - Open browser: `http://192.168.4.1`
    - If `ENFORCE_HOTSPOT` is false and WiFi configured: Check serial monitor for IP address
 
@@ -305,9 +305,9 @@ All configuration is in `esp32_firmware/include/config.h`:
 ```cpp
 // WiFi Settings
 #define WIFI_SSID "YourNetwork"
-#define WIFI_PASSWORD "YourPassword"
+#define WIFI_PASSWORD "REQUIRED_CHANGE_FOR_SECURITY"
 #define HOTSPOT_SSID "Gimbal_AP"
-#define HOTSPOT_PASSWORD "gimbal123"
+#define HOTSPOT_PASSWORD "Gimbal_Secure_AP_2026!"
 
 // Servo Pins
 #define SERVO_PIN_YAW 13

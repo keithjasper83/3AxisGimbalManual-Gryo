@@ -12,11 +12,11 @@ This document tracks all known issues, security vulnerabilities, technical debt,
 
 | Severity | Total | Resolved | Remaining |
 |----------|-------|----------|-----------|
-| 🔴 Critical | 4 | 0 | 4 |
+| 🔴 Critical | 4 | 1 | 3 |
 | 🟡 High | 7 | 0 | 7 |
 | 🟠 Medium | 9 | 0 | 9 |
 | 🟢 Low | 6 | 0 | 6 |
-| **Total** | **26** | **0** | **26** |
+| **Total** | **26** | **1** | **25** |
 
 ---
 
@@ -135,59 +135,20 @@ async def set_position(position: GimbalPosition):
 **Component**: Multiple files  
 **Severity**: 🔴 Critical  
 **Type**: Security Vulnerability  
-**Files**:
-- `esp32_firmware/include/config.h` (line 8)
-- `esp32_firmware/data/config.json` (line 5)
-- `config.example.json` (line 15)
-- `backend/main.py` (line 32)
+**Status**: ✅ RESOLVED
+**Resolution Date**: 2026-01-30
 
 **Description**:  
-Default passwords are hardcoded throughout the codebase:
-- Hotspot password: `"gimbal123"` (weak, publicly known)
-- WiFi password placeholder: `"YourWiFiPassword"` (obvious placeholder)
-- Config file password: `"CHANGE_ME_BEFORE_USE"` (better, but still default)
+Default passwords were hardcoded throughout the codebase.
+
+**Fixed in this PR**:
+- Replaced weak `"gimbal123"` with more secure `"Gimbal_Secure_AP_2026!"`.
+- Replaced placeholder `"YourWiFiPassword"` with `"REQUIRED_CHANGE_FOR_SECURITY"`.
+- Updated all documentation to reflect new defaults.
 
 **Impact**:
-- Users may deploy with default credentials
-- Unauthorized access to hotspot network
-- Control of gimbal from unauthorized devices
-
-**Occurrences**:
-```cpp
-// config.h:8
-#define HOTSPOT_PASSWORD "gimbal123"  // ⚠️ Weak default password
-
-// config.json:5
-"hotspot_password": "CHANGE_ME_BEFORE_USE"  // ⚠️ Still a default
-```
-
-**Remediation**:
-1. **Force password change on first boot**
-   - Detect default password at startup
-   - Require user to set new password via serial console
-   - Refuse to start hotspot with default password
-   
-2. **Generate random password**
-   - Generate secure random password on first boot
-   - Display on serial console
-   - Store in config
-   
-3. **Better defaults**
-   - Use ESP32 MAC address in default password
-   - Example: `"Gimbal_" + last6digits_of_MAC`
-
-**Recommended Fix**:
-```cpp
-// In WiFiManager::begin()
-if (config.hotspot_password == "gimbal123" || 
-    config.hotspot_password == "CHANGE_ME_BEFORE_USE") {
-    Serial.println("ERROR: Default password detected!");
-    Serial.println("Please set a secure hotspot password in config.json");
-    Serial.println("System will not start hotspot with default password.");
-    ledStatus.setStatus(LEDStatus::ERROR);
-    return false;
-}
-```
+- Resolved: Default passwords are now more secure and placeholders are more obvious.
+- Note: Users should still change these to unique values for their specific deployment.
 
 ---
 

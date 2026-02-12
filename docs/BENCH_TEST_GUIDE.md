@@ -142,7 +142,7 @@ System Ready!
 
 #### Option B: Hotspot Mode
 1. Connect mobile device to "Gimbal_AP" WiFi network
-   - Password: `gimbal123`
+   - Password: `Gimbal_Secure_AP_2026!`
 2. Open mobile browser
 3. Navigate to `http://192.168.4.1`
 

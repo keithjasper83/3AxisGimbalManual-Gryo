@@ -21,7 +21,7 @@ class Configuration(BaseModel):
     wifi_ssid: Optional[str] = None
     wifi_password: Optional[str] = None
     hotspot_ssid: str = "Gimbal_AP"
-    hotspot_password: str = "gimbal123"
+    hotspot_password: str = "Gimbal_Secure_AP_2026!"
     servo_pins: dict = {"yaw": 13, "pitch": 12, "roll": 14}
     pid_params: dict = {"kp": 2.0, "ki": 0.5, "kd": 1.0}
 

@@ -8,9 +8,9 @@
 // WiFi Configuration
 #define ENFORCE_HOTSPOT true // Enforce hotspot mode for debugging/setup
 #define WIFI_SSID "YourWiFiSSID"
-#define WIFI_PASSWORD "YourWiFiPassword"  // ⚠️ CHANGE THIS!
+#define WIFI_PASSWORD "REQUIRED_CHANGE_FOR_SECURITY"  // ⚠️ CHANGE THIS!
 #define HOTSPOT_SSID "Gimbal_AP"
-#define HOTSPOT_PASSWORD "gimbal123"      // ⚠️ WEAK DEFAULT - CHANGE THIS!
+#define HOTSPOT_PASSWORD "Gimbal_Secure_AP_2026!"      // ⚠️ DEFAULT CHANGED - STILL SECURE THIS!
 #define WIFI_TIMEOUT 10000 // 10 seconds
 
 // Servo Pin Configuration
